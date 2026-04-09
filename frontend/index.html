@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤟 BHASHA SETU — Sign Language Translator</title>
+    
+    <!-- MediaPipe Hand Tracking -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    
+    <!-- TensorFlow.js (Browser AI) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🤟</span>
+                <span class="logo-text">BHASHA SETU</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="loadFullHistory()" class="nav-item"><i class="fas fa-history"></i> History</a>
+                <a href="#" onclick="showStats()" class="nav-item"><i class="fas fa-chart-bar"></i> Stats</a>
+            </div>
+        </nav>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Camera Section -->
+            <div class="camera-card">
+                <div class="card-header">
+                    <div class="header-left">
+                        <i class="fas fa-video"></i>
+                        <h2>Live Camera</h2>
+                    </div>
+                    <div class="status-badge" id="statusBadge">
+                        <span class="status-dot"></span>
+                        <span id="statusText">Initializing...</span>
+                    </div>
+                </div>
+                
+                <div class="camera-container">
+                    <video id="webcam" autoplay playsinline></video>
+                    <canvas id="output_canvas" class="canvas-overlay"></canvas>
+                </div>
+                
+                <div class="camera-footer">
+                    <div class="instruction" id="instruction">
+                        <i class="fas fa-hand-paper"></i>
+                        <span>Haath camera ke samne lao</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Translation Section -->
+            <div class="translation-card">
+                <div class="card-header">
+                    <i class="fas fa-language"></i>
+                    <h2>Live Translation</h2>
+                </div>
+                
+                <div class="output-box" id="outputBox">
+                    <div class="hindi-text" id="hindiText">नमस्ते</div>
+                    <div class="english-text" id="englishText">Hello</div>
+                    <div class="confidence" id="confidence">94%</div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn speak-btn" id="speakBtn" onclick="speakTranslation()">
+                        <i class="fas fa-volume-up"></i> Speak
+                    </button>
+                    <button class="btn save-btn" id="saveBtn" onclick="saveTranslation()">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button class="btn reset-btn" onclick="resetTracking()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Recent History -->
+                <div class="history-preview">
+                    <h3><i class="fas fa-clock"></i> Recent Translations</h3>
+                    <div class="history-list" id="historyList">
+                        <div class="loading">Loading history...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
